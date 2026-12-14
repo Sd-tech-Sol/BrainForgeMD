@@ -4,6 +4,12 @@
 
 All notable BrainForgeMD changes are documented here.
 
+## Unreleased
+
+### Fixed
+
+- WebVTT subtitles no longer copy `NOTE`, `STYLE` and `REGION` blocks, cue identifiers or cue settings into the transcript.
+
 ## 0.1.0 - 2026-09-04
 
 ### Added

@@ -7,6 +7,10 @@ from ..models import ConversionResult
 from ..utils import clean_text, decode_text
 from .base import Converter
 
+# WebVTT blocks that carry no spoken text: comments, cue styling and region setup.
+_VTT_NON_CUE_BLOCK = re.compile(r"^(NOTE|STYLE|REGION)(\s|$)")
+_TIMING = re.compile(r"^(\S+?\s*-->\s*\S+)")
+
 
 class SubtitleConverter(Converter):
     name = "subtitles"
@@ -24,11 +28,19 @@ class SubtitleConverter(Converter):
             lines = [line for line in block.splitlines() if line.strip()]
             if not lines:
                 continue
-            if lines[0].isdigit():
+            has_timing = any("-->" in line for line in lines)
+            if not has_timing and _VTT_NON_CUE_BLOCK.match(lines[0]):
+                continue
+            # A cue may start with an identifier: a number in SRT, any text in WebVTT.
+            if lines[0].isdigit() or ("-->" not in lines[0] and len(lines) > 1 and "-->" in lines[1]):
                 lines = lines[1:]
             if not lines:
                 continue
-            timing = lines[0] if "-->" in lines[0] else ""
+            timing = ""
+            if "-->" in lines[0]:
+                # Keep only "start --> end"; WebVTT cue settings such as align:start are layout.
+                match = _TIMING.match(lines[0])
+                timing = match.group(1) if match else lines[0]
             cue_text = " ".join(lines[1:] if timing else lines).strip()
             if cue_text:
                 cues += 1

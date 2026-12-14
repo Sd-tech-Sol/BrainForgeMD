@@ -4,6 +4,12 @@
 
 Tous les changements importants de BrainForgeMD sont documentés ici.
 
+## Non publié
+
+### Corrections
+
+- Les sous-titres WebVTT ne copient plus les blocs `NOTE`, `STYLE` et `REGION`, les identifiants de repères ni leurs réglages dans la transcription.
+
 ## 0.1.0 - 2026-09-04
 
 ### Ajouts
