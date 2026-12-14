@@ -6,6 +6,7 @@ from pathlib import Path
 from brainforgemd.converters.email import EmlConverter
 from brainforgemd.converters.notebook import NotebookConverter
 from brainforgemd.converters.sqlite import SqliteConverter
+from brainforgemd.converters.subtitles import SubtitleConverter
 from brainforgemd.converters.text import CodeConverter, CsvConverter, JsonConverter
 
 
@@ -65,3 +66,35 @@ def test_sqlite_read_only_extract(tmp_path: Path) -> None:
     result = SqliteConverter().convert(path)
     assert "Table `things`" in result.markdown
     assert "alpha" in result.markdown
+
+
+def test_srt_cues_keep_numbering_out_of_the_transcript(tmp_path: Path) -> None:
+    path = tmp_path / "captions.srt"
+    path.write_text(
+        "1\n00:00:01,000 --> 00:00:02,000\nFirst line\n\n2\n00:00:03,000-->00:00:04,000\nSecond line\n",
+        encoding="utf-8",
+    )
+    result = SubtitleConverter().convert(path)
+    assert "- **00:00:01,000 --> 00:00:02,000** First line" in result.markdown
+    assert "- **00:00:03,000-->00:00:04,000** Second line" in result.markdown
+    assert result.metadata["cues"] == 2
+
+
+def test_webvtt_skips_note_style_region_and_cue_identifiers(tmp_path: Path) -> None:
+    path = tmp_path / "talk.vtt"
+    path.write_text(
+        "WEBVTT - demo\n\n"
+        "NOTE reviewer comment\nthat spans two lines\n\n"
+        "STYLE\n::cue { color: yellow }\n\n"
+        "REGION\nid:fred width:40%\n\n"
+        "intro\n00:00:01.000 --> 00:00:02.500 align:start position:10%\nHello there\n\n"
+        "2\n00:00:03.000 --> 00:00:04.000\nSecond cue\n",
+        encoding="utf-8",
+    )
+    result = SubtitleConverter().convert(path)
+    transcript = result.markdown.split("## Transcript", 1)[1]
+    assert "- **00:00:01.000 --> 00:00:02.500** Hello there" in transcript
+    assert "- **00:00:03.000 --> 00:00:04.000** Second cue" in transcript
+    for leaked in ("reviewer comment", "::cue", "id:fred", "intro", "align:start"):
+        assert leaked not in transcript
+    assert result.metadata["cues"] == 2
