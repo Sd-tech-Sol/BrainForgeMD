@@ -13,11 +13,12 @@ def load_state(output_root: Path) -> dict[str, Any]:
     path = output_root / ".brainforgemd" / "state.json"
     if not path.exists():
         return {"version": STATE_VERSION, "files": {}}
+    # A damaged state file only costs a full rebuild; it must never stop the run.
     try:
         if path.stat().st_size > MAX_STATE_BYTES:
             return {"version": STATE_VERSION, "files": {}}
         payload = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError, AttributeError):
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError, AttributeError):
         return {"version": STATE_VERSION, "files": {}}
     if (
         not isinstance(payload, dict)
