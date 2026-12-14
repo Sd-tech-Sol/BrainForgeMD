@@ -4,9 +4,9 @@
 
 **BrainForgeMD turns mixed files into a traceable Markdown corpus for RAG, GraphRAG, search, knowledge bases, and long-lived AI context.**
 
-> ## Status: early pre-release
+> ## Experimental release 0.1.0
 >
-> The repository currently declares version **0.1.0**, but there is **no tagged GitHub release and no PyPI publication yet**.
+> [Version 0.1.0](https://github.com/Sd-tech-Sol/BrainForgeMD/releases/tag/v0.1.0) is available on GitHub as a Python wheel and a source archive.
 >
 > The core pipeline has been verified in GitHub Actions on **Windows, macOS, and Linux with Python 3.11, 3.12, and 3.13**. The current suite covers the deterministic core, archive handling, corpus generation, graph packaging, and CLI behavior. Rich PDF/Office/OCR/audio/video paths rely on optional external backends and are **not yet exhaustively validated with a large real-world fixture corpus**.
 >
@@ -105,7 +105,18 @@ BrainForgeMD is built around a few explicit rules:
 
 ## Installation
 
-### Core directly from GitHub
+### Install the published version without Git
+
+With Python 3.11–3.13, download `brainforgemd-0.1.0-py3-none-any.whl` from the [release page](https://github.com/Sd-tech-Sol/BrainForgeMD/releases/tag/v0.1.0). Open a terminal in the download directory and activate your virtual environment.
+
+```bash
+python -m pip install ./brainforgemd-0.1.0-py3-none-any.whl
+python -m pip show brainforgemd
+```
+
+Check that the `Version` line reads `0.1.0`.
+
+### Install the core from the main branch with Git
 
 The core has no mandatory third-party runtime dependency.
 
@@ -272,7 +283,7 @@ See [SECURITY.md](SECURITY.md) and [PRIVACY.md](PRIVACY.md).
 
 | Area | Current limit |
 |---|---|
-| Release status | No tagged GitHub release and no PyPI package yet. |
+| Release status | [v0.1.0 on GitHub](https://github.com/Sd-tech-Sol/BrainForgeMD/releases/tag/v0.1.0). The `main` branch may contain newer changes. |
 | Rich media validation | Optional PDF/Office/OCR/audio/video backends are integrated but not yet exhaustively benchmarked on a broad real-world corpus. |
 | Semantic graph | BrainForgeMD emits structural relationships only; it does not perform entity inference or semantic relation generation. |
 | Token counts | `approx_tokens` is a heuristic, not a model-specific tokenizer result. |
