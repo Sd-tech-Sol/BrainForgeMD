@@ -1,6 +1,52 @@
+<div align="center">
+
+<img src="docs/images/logo.svg" alt="BrainForgeMD logo" width="96">
+
 # BrainForgeMD
 
-*Read this in [French / en français](README.fr.md).*
+### Mixed files in. One traceable Markdown corpus out.
+
+BrainForgeMD reads a whole folder (PDFs, Office files, code, e-mails, web pages, spreadsheets, even archives)
+and writes clean Markdown that keeps where every piece came from, ready for search, RAG and GraphRAG.
+
+[![Download](https://img.shields.io/github/v/release/Sd-tech-Sol/BrainForgeMD?label=Download&style=for-the-badge&color=f5a524&logo=github)](https://github.com/Sd-tech-Sol/BrainForgeMD/releases/latest)
+[![Website](https://img.shields.io/badge/Website-videos_%26_guides-ffd27a?style=for-the-badge&logo=googlechrome&logoColor=black)](https://sd-tech-sol.github.io/BrainForgeMD/)
+[![Trailer](https://img.shields.io/badge/Trailer-0:57-e2611b?style=for-the-badge&logo=youtube&logoColor=white)](https://sd-tech-sol.github.io/BrainForgeMD/#videos)
+
+[![CI](https://github.com/Sd-tech-Sol/BrainForgeMD/actions/workflows/ci.yml/badge.svg)](https://github.com/Sd-tech-Sol/BrainForgeMD/actions/workflows/ci.yml)
+![Python 3.11–3.13](https://img.shields.io/badge/python-3.11_|_3.12_|_3.13-3776ab?logo=python&logoColor=white)
+![Windows · macOS · Linux](https://img.shields.io/badge/Windows_·_macOS_·_Linux-555)
+[![License: MIT](https://img.shields.io/badge/license-MIT-f5a524.svg)](LICENSE)
+![English · Français](https://img.shields.io/badge/EN_·_FR-555)
+
+<img src="docs/images/terminal-demo.webp" alt="A real run: a folder of eight fictional files is converted into nine Markdown documents, each with its provenance; after one file changes, only that file is converted again" width="100%">
+
+[Website](https://sd-tech-sol.github.io/BrainForgeMD/) ·
+[Videos](https://sd-tech-sol.github.io/BrainForgeMD/#videos) ·
+[Install](#installation) ·
+[Quick start](#quick-start) ·
+[Under the hood](#under-the-hood) ·
+**English** · [Français](README.fr.md)
+
+</div>
+
+<table>
+<tr>
+<td width="33%" valign="top"><b>🧾 Provenance on every file</b><br>Source path, type, size, SHA-256 and parser in the front matter of every document.</td>
+<td width="33%" valign="top"><b>📚 Many formats</b><br>Text, code, JSON, CSV, HTML, notebooks, e-mail, SQLite and archives in the core; PDF, Office and OCR with optional readers.</td>
+<td width="33%" valign="top"><b>🔁 Incremental</b><br>Change one file and run again: only that file is converted.</td>
+</tr>
+<tr>
+<td valign="top"><b>🕸️ RAG and GraphRAG ready</b><br>Chunks with section paths, a manifest for upserts, and a graph of documents and chunks.</td>
+<td valign="top"><b>🛡️ Careful with your files</b><br>Never runs code, macros or scripts it finds; SQLite read-only; archive traversal refused.</td>
+<td valign="top"><b>📋 Nothing fails silently</b><br><code>REPORT.md</code> and <code>errors.jsonl</code> list every failure; <code>--fail-on-error</code> stops a pipeline.</td>
+</tr>
+</table>
+
+**New here?** Watch the [57-second trailer and three short guides](https://sd-tech-sol.github.io/BrainForgeMD/#videos)
+(English voice, English and French subtitles), filmed on real runs with fictional files.
+
+---
 
 **BrainForgeMD turns mixed files into a traceable Markdown corpus for RAG, GraphRAG, search, knowledge bases, and long-lived AI context.**
 
@@ -268,6 +314,31 @@ A typical ingestion flow is:
 4. retain `documents/**/*.md` as the normalized human-readable corpus.
 
 See [docs/RAG_OUTPUTS.md](docs/RAG_OUTPUTS.md).
+
+## Under the hood
+
+```mermaid
+flowchart LR
+    S["Your folder<br/>PDF · Office · code · e-mail · HTML · CSV · archives"] --> R["Format registry<br/>core readers + optional Docling / MarkItDown"]
+    R --> N["Normalize to Markdown<br/>+ provenance front matter"]
+    N --> C["Chunk by sections<br/>with overlap"]
+    N --> D["documents/**/*.md"]
+    C --> K["chunks.jsonl"]
+    N --> M["manifest.jsonl"]
+    C --> G["nodes.jsonl · edges.jsonl"]
+    N -. "unchanged files skipped" .-> ST[("state.json")]
+    R -. "failures" .-> E["REPORT.md · errors.jsonl"]
+```
+
+<img src="docs/images/corpus-graph.png" alt="The graph written for the demo folder: nine documents, each linked to its chunks, consecutive chunks linked by next edges" width="100%">
+
+| | |
+|---|---|
+| **Stack** | Python 3.11+ · a core built on the standard library · optional Docling, MarkItDown, extract-msg, PyArrow and odfdo readers |
+| **Quality** | 110 automated tests, run on every push on Windows, macOS and Linux with Python 3.11, 3.12 and 3.13; package build check |
+| **Security** | Every source treated as possibly hostile: no code execution, bounded archive extraction, read-only SQLite ([SECURITY.md](SECURITY.md)) |
+| **Outputs** | `documents/**/*.md` · `manifest.jsonl` · `chunks.jsonl` · `nodes.jsonl` · `edges.jsonl` · `REPORT.md` · `errors.jsonl` |
+| **Releases** | Wheel and source archive on [GitHub Releases](https://github.com/Sd-tech-Sol/BrainForgeMD/releases) |
 
 ## Security and privacy
 
