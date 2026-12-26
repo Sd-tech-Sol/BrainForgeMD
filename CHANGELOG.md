@@ -6,8 +6,14 @@ All notable BrainForgeMD changes are documented here.
 
 ## Unreleased
 
+## 0.1.1 - 2026-12-26
+
 ### Fixed
 
+- Package metadata now names the author, Sébastien Dubé, and points to the `Sd-tech-Sol/BrainForgeMD` repository
+  (the 0.1.0 wheel still carried the former account name).
+- A `state.json` that is not valid UTF-8 no longer stops the run: the state is rebuilt and everything is converted
+  again, like the other damaged cases.
 - WebVTT subtitles no longer copy `NOTE`, `STYLE` and `REGION` blocks, cue identifiers or cue settings into the transcript.
 
 ## 0.1.0 - 2026-09-04

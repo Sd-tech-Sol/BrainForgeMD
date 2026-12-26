@@ -6,8 +6,14 @@ Tous les changements importants de BrainForgeMD sont documentés ici.
 
 ## Non publié
 
+## 0.1.1 - 2026-12-26
+
 ### Corrections
 
+- Les métadonnées du paquet nomment maintenant l'auteur, Sébastien Dubé, et pointent vers le dépôt
+  `Sd-tech-Sol/BrainForgeMD` (le wheel 0.1.0 portait encore l'ancien nom du compte).
+- Un `state.json` qui n'est pas en UTF-8 valide n'arrête plus le traitement : l'état est reconstruit et tout est
+  converti de nouveau, comme pour les autres cas abîmés.
 - Les sous-titres WebVTT ne copient plus les blocs `NOTE`, `STYLE` et `REGION`, les identifiants de repères ni leurs réglages dans la transcription.
 
 ## 0.1.0 - 2026-09-04
