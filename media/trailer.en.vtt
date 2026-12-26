@@ -1,0 +1,23 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:04.914
+BrainForgeMD turns messy folders into one traceable Markdown corpus.
+
+00:00:05.814 --> 00:00:14.414
+P D F's, Word files, spreadsheets, code, e-mails, web pages, even zip archives. Point it at a folder, and it reads them all.
+
+00:00:15.314 --> 00:00:23.077
+One command converts the whole folder. Here, eight fictional files become nine Markdown documents and sixteen chunks, in seconds.
+
+00:00:24.680 --> 00:00:32.585
+Every document keeps where it came from: its source path, its type, its size, and a SHA 256 fingerprint.
+
+00:00:33.680 --> 00:00:41.260
+It also writes a manifest, the chunks, and a graph of documents and sections, ready for search, RAG and Graph RAG.
+
+00:00:42.160 --> 00:00:46.094
+Change one file and run it again: only that file is converted.
+
+00:00:51.560 --> 00:00:56.248
+BrainForgeMD is free and open source, for Windows, macOS and Linux.
+

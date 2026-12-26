@@ -1,0 +1,14 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:04.077
+Guide two. Use the corpus in a RAG pipeline.
+
+00:00:04.977 --> 00:00:11.082
+The manifest lists every source with its parser, its fingerprint and its number of chunks, for clean updates.
+
+00:00:14.043 --> 00:00:20.611
+The chunks are plain JSON lines. A few lines of Python load them, with their source path and their sections.
+
+00:00:22.477 --> 00:00:26.701
+The graph links each document to its chunks, and each chunk to the next one.
+

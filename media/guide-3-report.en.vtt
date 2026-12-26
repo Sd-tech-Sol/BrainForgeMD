@@ -1,0 +1,17 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:04.320
+Guide three. Read the report: nothing fails silently.
+
+00:00:05.220 --> 00:00:11.649
+When a file cannot be read, the run goes on and says so. Here, an audio memo needs the speech extra.
+
+00:00:12.554 --> 00:00:16.244
+REPORT dot M D sums it up, with the reason for each failure.
+
+00:00:19.354 --> 00:00:22.881
+errors dot JSONL gives the same details, for your scripts.
+
+00:00:26.787 --> 00:00:31.650
+With fail on error, the exit code is not zero, so an automated pipeline can stop.
+

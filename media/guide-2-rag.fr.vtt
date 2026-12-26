@@ -1,0 +1,14 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:04.077
+Guide 2. Utiliser le corpus dans une chaîne RAG.
+
+00:00:04.977 --> 00:00:11.082
+Le manifeste liste chaque source avec son lecteur, son empreinte et son nombre de morceaux, pour des mises à jour propres.
+
+00:00:14.043 --> 00:00:20.611
+Les morceaux sont de simples lignes JSON. Quelques lignes de Python les chargent, avec leur chemin d'origine et leurs sections.
+
+00:00:22.477 --> 00:00:26.701
+Le graphe relie chaque document à ses morceaux, et chaque morceau au suivant.
+

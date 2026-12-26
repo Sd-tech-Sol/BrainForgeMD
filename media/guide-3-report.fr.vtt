@@ -1,0 +1,17 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:04.320
+Guide 3. Lire le rapport : rien n'échoue en silence.
+
+00:00:05.220 --> 00:00:11.649
+Quand un fichier ne peut pas être lu, le traitement continue et le dit. Ici, un mémo audio demande l'option de transcription.
+
+00:00:12.554 --> 00:00:16.244
+REPORT.md fait le bilan, avec la raison de chaque échec.
+
+00:00:19.354 --> 00:00:22.881
+errors.jsonl donne les mêmes détails, pour tes scripts.
+
+00:00:26.787 --> 00:00:31.650
+Avec --fail-on-error, le code de sortie n'est pas zéro : une chaîne automatique peut s'arrêter.
+

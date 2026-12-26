@@ -1,0 +1,14 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:05.156
+Guide 1. Installer BrainForgeMD depuis sa version publiée, en moins d'une minute.
+
+00:00:06.056 --> 00:00:11.058
+Avec Python 3.11 ou plus récent, installe le fichier wheel téléchargé depuis la page de la version.
+
+00:00:12.756 --> 00:00:16.655
+Vérifie qu'il est installé, en version 0.1.0.
+
+00:00:18.790 --> 00:00:26.981
+Lance ensuite doctor : il montre quels lecteurs facultatifs sont installés. Ajoute l'option all pour lire les PDF, les fichiers Office et les images.
+

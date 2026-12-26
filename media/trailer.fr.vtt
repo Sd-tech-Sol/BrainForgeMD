@@ -1,0 +1,23 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:04.914
+BrainForgeMD transforme des dossiers en désordre en un seul corpus Markdown traçable.
+
+00:00:05.814 --> 00:00:14.414
+PDF, fichiers Word, tableurs, code, courriels, pages web, même des archives zip : donne-lui un dossier, il lit tout.
+
+00:00:15.314 --> 00:00:23.077
+Une seule commande convertit tout le dossier. Ici, huit fichiers fictifs deviennent neuf documents Markdown et seize morceaux, en quelques secondes.
+
+00:00:24.680 --> 00:00:32.585
+Chaque document garde sa provenance : son chemin d'origine, son type, sa taille et une empreinte SHA-256.
+
+00:00:33.680 --> 00:00:41.260
+Il écrit aussi un manifeste, les morceaux et un graphe des documents et des sections, prêts pour la recherche, le RAG et le GraphRAG.
+
+00:00:42.160 --> 00:00:46.094
+Change un fichier et relance : seul ce fichier est converti.
+
+00:00:51.560 --> 00:00:56.248
+BrainForgeMD est libre et gratuit, pour Windows, macOS et Linux.
+

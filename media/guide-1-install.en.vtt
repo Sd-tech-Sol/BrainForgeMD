@@ -1,0 +1,14 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:05.156
+Guide one. Install BrainForgeMD from its release, in under a minute.
+
+00:00:06.056 --> 00:00:11.058
+With Python 3.11 or newer, install the wheel you downloaded from the release page.
+
+00:00:12.756 --> 00:00:16.655
+Check that it is installed, in version zero point one point zero.
+
+00:00:18.790 --> 00:00:26.981
+Then run doctor. It shows which optional readers are installed. Add the all extra to read P D F's, Office files and images.
+
