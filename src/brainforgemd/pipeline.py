@@ -32,7 +32,7 @@ from .utils import (
 )
 
 # Conversion semantics can change while developing an unreleased package whose public
-# version remains 0.1.0. Including an explicit revision prevents older derived Markdown
+# version stays the same. Including an explicit revision prevents older derived Markdown
 # from being silently reused after parser/security changes.
 PIPELINE_CACHE_REVISION = 2
 

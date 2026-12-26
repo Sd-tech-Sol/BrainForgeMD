@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "brainforgemd"
-version = "0.1.0"
+version = "0.1.1"
 description = "Convert heterogeneous files into provenance-preserving Markdown corpora for RAG, GraphRAG, and context systems."
 readme = "README.md"
 requires-python = ">=3.11"

@@ -50,9 +50,9 @@ et écrit un Markdown propre qui garde la provenance de chaque morceau, prêt po
 
 **BrainForgeMD transforme des ensembles de fichiers variés en corpus Markdown traçable pour le RAG, le GraphRAG, la recherche, les bases de connaissances et le contexte durable pour l’IA.**
 
-> ## Version expérimentale 0.1.0
+> ## Version expérimentale 0.1.1
 >
-> [La version 0.1.0](https://github.com/Sd-tech-Sol/BrainForgeMD/releases/tag/v0.1.0) est disponible sur GitHub. Elle comprend un paquet Python au format wheel et une archive source.
+> [La version 0.1.1](https://github.com/Sd-tech-Sol/BrainForgeMD/releases/tag/v0.1.1) est disponible sur GitHub. Elle comprend un paquet Python au format wheel et une archive source.
 >
 > Le noyau a été vérifié dans GitHub Actions sous **Windows, macOS et Linux avec Python 3.11, 3.12 et 3.13**. La suite actuelle couvre le noyau déterministe, les archives, la génération du corpus, le graphe structurel et le comportement de la CLI. Les parcours PDF/Office/OCR/audio/vidéo reposent sur des moteurs optionnels externes et **ne sont pas encore validés de façon exhaustive sur un grand corpus réel**.
 >
@@ -153,14 +153,14 @@ BrainForgeMD repose sur quelques règles explicites :
 
 ### Installer la version publiée sans Git
 
-Avec Python 3.11 à 3.13, télécharge `brainforgemd-0.1.0-py3-none-any.whl` depuis [la page de la version](https://github.com/Sd-tech-Sol/BrainForgeMD/releases/tag/v0.1.0). Ouvre un terminal dans le dossier du téléchargement et active ton environnement virtuel.
+Avec Python 3.11 à 3.13, télécharge `brainforgemd-0.1.1-py3-none-any.whl` depuis [la page de la version](https://github.com/Sd-tech-Sol/BrainForgeMD/releases/tag/v0.1.1). Ouvre un terminal dans le dossier du téléchargement et active ton environnement virtuel.
 
 ```bash
-python -m pip install ./brainforgemd-0.1.0-py3-none-any.whl
+python -m pip install ./brainforgemd-0.1.1-py3-none-any.whl
 python -m pip show brainforgemd
 ```
 
-Vérifie que la ligne `Version` indique `0.1.0`.
+Vérifie que la ligne `Version` indique `0.1.1`.
 
 ### Installer le noyau depuis la branche main avec Git
 
@@ -249,7 +249,7 @@ Un document converti commence avec des champs semblables à :
 
 ```yaml
 ---
-brainforgemd: "0.1.0"
+brainforgemd: "0.1.1"
 source_id: "src_..."
 source_path: "contracts/report.pdf"
 source_version_id: "ver_..."
@@ -354,7 +354,7 @@ Voir [SECURITY.fr.md](SECURITY.fr.md) et [PRIVACY.fr.md](PRIVACY.fr.md).
 
 | Domaine | Limite actuelle |
 |---|---|
-| Publication | [v0.1.0 sur GitHub](https://github.com/Sd-tech-Sol/BrainForgeMD/releases/tag/v0.1.0). La branche `main` peut contenir des changements plus récents. |
+| Publication | [v0.1.1 sur GitHub](https://github.com/Sd-tech-Sol/BrainForgeMD/releases/tag/v0.1.1). La branche `main` peut contenir des changements plus récents. |
 | Validation des médias riches | Les moteurs optionnels PDF/Office/OCR sont vérifiés sur des fixtures générées (voir VALIDATION.fr.md), mais pas encore exhaustivement benchmarkés sur un vaste corpus réel. |
 | Graphe sémantique | BrainForgeMD produit uniquement des relations structurelles; il ne fait pas d’inférence d’entités ni de génération de relations sémantiques. |
 | Comptage de jetons | `approx_tokens` est une estimation heuristique, pas le résultat d’un tokenizer propre à un modèle. |

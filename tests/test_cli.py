@@ -5,7 +5,7 @@ from brainforgemd.cli import main
 
 def test_cli_version(capsys) -> None:
     assert main(["version"]) == 0
-    assert "0.1.0" in capsys.readouterr().out
+    assert "0.1.1" in capsys.readouterr().out
 
 
 def test_cli_convert(tmp_path: Path) -> None:
