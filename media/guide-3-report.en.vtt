@@ -7,7 +7,7 @@ Guide three. Read the report: nothing fails silently.
 When a file cannot be read, the run goes on and says so. Here, an audio memo needs the speech extra.
 
 00:00:12.554 --> 00:00:16.244
-REPORT dot M D sums it up, with the reason for each failure.
+REPORT.md sums it up, with the reason for each failure.
 
 00:00:19.354 --> 00:00:22.881
 errors dot JSONL gives the same details, for your scripts.

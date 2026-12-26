@@ -4,7 +4,7 @@ WEBVTT
 BrainForgeMD turns messy folders into one traceable Markdown corpus.
 
 00:00:05.814 --> 00:00:14.414
-P D F's, Word files, spreadsheets, code, e-mails, web pages, even zip archives. Point it at a folder, and it reads them all.
+PDFs, Word files, spreadsheets, code, e-mails, web pages, even zip archives. Point it at a folder, and it reads them all.
 
 00:00:15.314 --> 00:00:23.077
 One command converts the whole folder. Here, eight fictional files become nine Markdown documents and sixteen chunks, in seconds.
